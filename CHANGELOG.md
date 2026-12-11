@@ -1,9 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 — 2026-12-11
 
 - Handle Ctrl-C and Windows Ctrl-Break with cleanup and exit code 1; ignore
   repeated interrupts during cleanup and roll back interrupted compaction moves.
+- Prepare PyPI installation as the primary distribution channel, with GitHub
+  installation available for testing specific tags or commits.
+- Build and test distribution packages on Windows and Linux in GitHub Actions;
+  publish GitHub releases to PyPI through Trusted Publishing, with a manual
+  TestPyPI trial workflow.
 
 ## 0.1.0 — 2026-09-28
 

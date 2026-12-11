@@ -614,7 +614,7 @@ class KeepArgumentTests(unittest.TestCase):
         with contextlib.redirect_stdout(output), self.assertRaises(SystemExit) as caught:
             sg.main(["--version"])
         self.assertEqual(caught.exception.code, 0)
-        self.assertEqual(output.getvalue().strip(), "SnapGit 0.1.0")
+        self.assertEqual(output.getvalue().strip(), f"SnapGit {sg.__version__}")
 
     def test_default_aliases_and_large_integer(self):
         base = ["backup", ".", "-sr", "."]

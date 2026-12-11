@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 EXIT_OK = 0
 EXIT_ERROR = 1

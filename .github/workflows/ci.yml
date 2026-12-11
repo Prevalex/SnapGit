@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      release-tag:
+        description: Tag to build and match against the package version
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Build distributions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.release-tag && format('refs/tags/{0}', inputs.release-tag) || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.x'
+      - name: Build wheel from sdist and check metadata
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check --strict dist/*
+      - name: Check release tag against distribution version
+        env:
+          RELEASE_TAG: ${{ inputs.release-tag }}
+        run: |
+          python -m pip install --no-deps dist/*.whl
+          python - <<'PY'
+          import os
+          from importlib.metadata import version
+
+          tag = os.environ['RELEASE_TAG']
+          expected = 'v' + version('snapgit')
+          if tag and tag != expected:
+              raise SystemExit(f'Release tag {tag!r} must be {expected!r}')
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-distributions
+          path: dist/*
+          if-no-files-found: error
+
+  test:
+    name: Test wheel (${{ matrix.os }}, Python ${{ matrix.python }})
+    needs: build
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.9', '3.x']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.release-tag && format('refs/tags/{0}', inputs.release-tag) || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: python-distributions
+          path: dist
+      - name: Install wheel and copy tests outside the checkout
+        run: |
+          python -m pip install --no-deps dist/*.whl
+          cp test_snapgit.py "$RUNNER_TEMP/test_snapgit.py"
+      - name: Test installed package and command
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -m unittest -v test_snapgit
+          python -c "import SnapGit; from importlib.metadata import version; assert SnapGit.__version__ == version('snapgit')"
+          snapgit --version
+          snapgit --help
+          snapgit backup --help
+          snapgit restore --help
+          snapgit verify --help
+          python -m SnapGit --version

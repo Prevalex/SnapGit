@@ -29,6 +29,7 @@ dependencies = []
 snapgit = "SnapGit:main"
 
 [project.urls]
+Documentation = "https://github.com/Prevalex/SnapGit#readme"
 Repository = "https://github.com/Prevalex/SnapGit"
 Issues = "https://github.com/Prevalex/SnapGit/issues"
 Changelog = "https://github.com/Prevalex/SnapGit/blob/main/CHANGELOG.md"

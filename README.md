@@ -4,8 +4,10 @@
 untracked and Git-ignored files, with independent `.snapignore` filtering.
 Each snapshot is a complete, standalone archive.
 
-Version **0.1.0** is a testing release. Packaging is prepared for PyPI, but no
-PyPI publication is part of this release.
+SnapGit is currently alpha software. See
+[CHANGELOG.md](https://github.com/Prevalex/SnapGit/blob/main/CHANGELOG.md) for release
+notes and [the release guide](https://github.com/Prevalex/SnapGit/blob/main/docs/releasing.md)
+for publishing instructions.
 
 ## Requirements
 
@@ -19,29 +21,36 @@ PyPI publication is part of this release.
 
 ## Installation
 
-Clone this repository, then install from the checkout:
+### From PyPI
+
+Once the first PyPI release is published:
 
 ```console
-git clone https://github.com/Prevalex/SnapGit.git
-cd SnapGit
-python -m pip install -e .
+python -m pip install snapgit
 snapgit --version
 snapgit --help
 ```
 
-Repository access is required to clone a private repository or download its
-release assets. Editable installation uses this checkout directly: keep it in
-place, and source changes take effect without reinstalling. Reinstall after
-changing package metadata or command entry points.
+Upgrade with `python -m pip install --upgrade snapgit`. To install a specific
+release, use `python -m pip install snapgit==0.1.1`.
 
-For an isolated installation, create and activate a virtual environment first:
+For a command available from any directory in its own managed environment,
+[install pipx](https://pipx.pypa.io/stable/installation/), then run:
+
+```console
+pipx install snapgit
+```
+
+Use `pipx upgrade snapgit` to update that installation.
+
+With plain pip, you can create and activate a virtual environment first:
 
 **Windows PowerShell**
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -e .
+python -m pip install snapgit
 snapgit --version
 ```
 
@@ -50,7 +59,7 @@ snapgit --version
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -e .
+python -m pip install snapgit
 snapgit --version
 ```
 
@@ -66,10 +75,28 @@ If the command is not on `PATH`, use the same interpreter that installed it:
 python -m SnapGit --help
 ```
 
+### From GitHub
+
+For development builds or fixes that have not reached PyPI:
+
+```console
+python -m pip install "snapgit @ git+https://github.com/Prevalex/SnapGit.git@main"
+```
+
+This requires Git on `PATH` and installs a regular package; keeping a checkout is
+unnecessary. The `main` branch changes over time. Replace `main` with a release
+tag or full commit hash to select a specific revision. Use a fresh environment
+when testing another revision with the same package version: pip does not
+necessarily replace an already installed version just because its commit differs.
+
+For editable checkout installation, see [development](#development-and-local-distribution-builds).
+
+### From a local wheel or script
+
 You can also install a locally built wheel without an editable checkout:
 
 ```console
-python -m pip install dist/snapgit-0.1.0-py3-none-any.whl
+python -m pip install dist/snapgit-0.1.1-py3-none-any.whl
 ```
 
 The implementation remains a single file. Direct execution with
@@ -151,8 +178,7 @@ tested with WinRAR 7.23 and PKWARE SecureZIP 14.50. Use WinRAR, rather than the
 RAR-only `rar` command, for ZIP archives.
 
 This release uses **snapshot format 2**. Legacy directory snapshots are not
-supported. Version `0.1.0` is the application version, separate from the snapshot
-format version.
+supported. Application versions are independent of the snapshot format version.
 
 ## Integrity verification
 
@@ -326,6 +352,8 @@ for command-specific options.
 ## Development and local distribution builds
 
 ```console
+git clone https://github.com/Prevalex/SnapGit.git
+cd SnapGit
 python -m pip install -e .
 python -m unittest -v test_snapgit
 python -m pip install build twine
@@ -333,15 +361,22 @@ python -m build
 python -m twine check dist/*
 ```
 
+Editable installation uses this checkout directly: keep it in place, and source
+changes take effect without reinstalling. Reinstall after changing package
+metadata or command entry points.
+
 Builds produce a source distribution and a platform-independent wheel in `dist/`.
 The wheel contains the single `SnapGit` module and its console entry point.
 The source distribution additionally contains tests and release documentation;
 local deployment helpers and internal workspace notes are excluded.
 
 Package metadata and the CLI share the version in `SnapGit.__version__`.
-See [CHANGELOG.md](CHANGELOG.md) for release notes. These commands build and check
-artifacts locally; they do not upload anything to PyPI.
+These commands build and check artifacts locally; they do not upload anything.
+GitHub Actions tests the built wheel on Windows and Linux with Python 3.9 and the
+latest stable Python. See
+[the release guide](https://github.com/Prevalex/SnapGit/blob/main/docs/releasing.md) for one-time
+Trusted Publishing setup, TestPyPI trials and publishing through a GitHub Release.
 
 ## License
 
-SnapGit is released under the [MIT License](LICENSE).
+SnapGit is released under the [MIT License](https://github.com/Prevalex/SnapGit/blob/main/LICENSE).
