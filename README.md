@@ -43,6 +43,10 @@ pipx install snapgit
 
 Use `pipx upgrade snapgit` to update that installation.
 
+On Windows, checkout users can run `.\2USR.cmd` to prepare pipx and install or
+upgrade the published PyPI release. It also adds the command to the user PATH;
+open a new terminal after the first installation.
+
 With plain pip, you can create and activate a virtual environment first:
 
 **Windows PowerShell**
