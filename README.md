@@ -23,7 +23,7 @@ for publishing instructions.
 
 ### From PyPI
 
-Once the first PyPI release is published:
+Install the latest release from PyPI:
 
 ```console
 python -m pip install snapgit

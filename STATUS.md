@@ -12,13 +12,18 @@
   стабильным Python: 47 тестов в Linux, 46 успешных и один Unix-specific пропуск
   в Windows.
 - Trusted Publishers зарегистрированы в PyPI и TestPyPI для `publish.yml`.
-  В TestPyPI издатель активен; в PyPI ожидает первой публикации.
+  Оба издателя активны; публикации используют OIDC без сохранённых API-токенов.
 - Версия 0.1.1 опубликована в [TestPyPI](https://test.pypi.org/project/snapgit/0.1.1/)
   через [GitHub Actions](https://github.com/Prevalex/SnapGit/actions/runs/48886669629).
   Установка из индекса в чистое окружение и сценарий backup/verify/пропуск/restore
   прошли проверку.
-- В основном PyPI версия ещё не опубликована. Следующий шаг — GitHub Release
-  для существующего тега `v0.1.1`; повторять пробную загрузку этой версии не нужно.
+- Выпущен [GitHub Release v0.1.1](https://github.com/Prevalex/SnapGit/releases/tag/v0.1.1),
+  версия опубликована в [основном PyPI](https://pypi.org/project/snapgit/0.1.1/)
+  через [GitHub Actions](https://github.com/Prevalex/SnapGit/actions/runs/48887635579).
+  Установка `snapgit` без указания версии из PyPI выбрала 0.1.1; CLI и сценарий
+  backup/verify/пропуск/restore проверены в чистом окружении.
+- Следующие выпуски требуют новой версии и нового тега; файлы 0.1.1 в обоих
+  индексах и существующий тег `v0.1.1` остаются неизменными.
   Порядок выпуска и точные значения: [docs/releasing.md](docs/releasing.md).
 
 ## Версия 0.1.0 — 28 сентября 2026 года

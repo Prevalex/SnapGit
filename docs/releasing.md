@@ -40,8 +40,9 @@ short-lived credentials using OIDC; only those jobs have `id-token: write`.
 
 1. Set `SnapGit.__version__` and update `CHANGELOG.md`, replacing the Unreleased
    heading with the version and release date. Use a new version for
-   every release; previously published files cannot be replaced. The existing
-   GitHub release `v0.1.0` stays unchanged; the next version is `0.1.1`.
+   every release; previously published files cannot be replaced. The commands
+   below illustrate the completed `0.1.1` release; substitute a new, unpublished
+   version for future releases. Existing release tags stay unchanged.
 2. Run the commands under [development](../README.md#development-and-local-distribution-builds).
    Commit the version, release notes and workflows to `main`, push, and wait for
    the **CI** workflow to pass. For the first release, this also makes the
