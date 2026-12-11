@@ -1,6 +1,6 @@
 # SnapGit — статус
 
-## Версия 0.1.1 — 11 декабря 2026 года
+## Версия 0.1.1 — статус на 12 декабря 2026 года
 
 - PyPI выбран основным каналом установки; GitHub остаётся дополнительным.
 - Подготовлены CI с проверкой установленного wheel и выпуск через GitHub Release
@@ -8,10 +8,17 @@
 - Окружения GitHub настроены: `pypi` допускает теги `v*`, `testpypi` — ветку `main`.
 - Локально проверены сборка wheel/sdist, метаданные, состав пакетов, CLI,
   совпадение тега и версии и синтаксис workflow через actionlint.
-- В чистых окружениях из wheel прошли 47 тестов в WSL/Linux (Python 3.14)
-  и 46 из 47 в Windows (Python 3.13); один Unix-specific тест пропущен.
-- Публикаций в PyPI и TestPyPI пока нет. Для первого запуска нужна
-  регистрация Trusted Publishers в аккаунтах обоих индексов.
+- В CI прошли сборка и тесты wheel на Windows/Linux с Python 3.9 и последним
+  стабильным Python: 47 тестов в Linux, 46 успешных и один Unix-specific пропуск
+  в Windows.
+- Trusted Publishers зарегистрированы в PyPI и TestPyPI для `publish.yml`.
+  В TestPyPI издатель активен; в PyPI ожидает первой публикации.
+- Версия 0.1.1 опубликована в [TestPyPI](https://test.pypi.org/project/snapgit/0.1.1/)
+  через [GitHub Actions](https://github.com/Prevalex/SnapGit/actions/runs/48886669629).
+  Установка из индекса в чистое окружение и сценарий backup/verify/пропуск/restore
+  прошли проверку.
+- В основном PyPI версия ещё не опубликована. Следующий шаг — GitHub Release
+  для существующего тега `v0.1.1`; повторять пробную загрузку этой версии не нужно.
   Порядок выпуска и точные значения: [docs/releasing.md](docs/releasing.md).
 
 ## Версия 0.1.0 — 28 сентября 2026 года
