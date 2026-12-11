@@ -28,7 +28,8 @@ class SnapshotTests(unittest.TestCase):
         self.addCleanup(environment.stop)
         self.temp = tempfile.TemporaryDirectory(prefix="snapgit-test-")
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        # Compaction resolves paths; match its spelling for fault injection on Windows.
+        self.root = Path(self.temp.name).resolve()
         self.repo = self.root / "project"
         self.repo.mkdir()
         self.archives = self.root / "archives"

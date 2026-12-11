@@ -82,6 +82,8 @@ outside the checkout on Windows and Linux, with Python 3.9 and the latest stable
 Python. Only after all checks pass does the `pypi` job upload the checked wheel
 and sdist through Trusted Publishing.
 The publishing job downloads the checked artifacts and does not rebuild them.
+Linux tests use Ubuntu 24.04 because `setup-python` has no Python 3.9 binaries
+for Ubuntu 26.04, the current `ubuntu-latest` image.
 
 The `published` event covers both regular GitHub releases and pre-releases.
 For a Python pre-release, use a PEP 440 version such as `0.2.0rc1` and the tag
