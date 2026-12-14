@@ -13,6 +13,23 @@ If ErrorLevel 1 (
     If ErrorLevel 1 Exit /B 1
 )
 
+Set "SnapGitVenvs="
+For /F "usebackq delims=" %%D in (`python -m pipx environment --value PIPX_LOCAL_VENVS`) Do Set "SnapGitVenvs=%%D"
+If Not Defined SnapGitVenvs (
+    Echo Cannot determine the pipx environment directory. 1>&2
+    Exit /B 1
+)
+
+Rem A pipx environment stops working when its base Python is uninstalled.
+If Exist "%SnapGitVenvs%\snapgit" (
+    "%SnapGitVenvs%\snapgit\Scripts\python.exe" --version >NUL 2>&1
+    If ErrorLevel 1 (
+        Echo Recreating the SnapGit environment with the current Python...
+        python -m pipx reinstall --python python snapgit
+        If ErrorLevel 1 Exit /B 1
+    )
+)
+
 python -m pipx upgrade --install --index-url https://pypi.org/simple/ snapgit
 If ErrorLevel 1 Exit /B 1
 

@@ -45,7 +45,22 @@ Use `pipx upgrade snapgit` to update that installation.
 
 On Windows, checkout users can run `.\2USR.cmd` to prepare pipx and install or
 upgrade the published PyPI release. It also adds the command to the user PATH;
-open a new terminal after the first installation.
+open a new terminal after the first installation. If the environment's Python
+has been removed, the script recreates it with the current `python` first.
+
+When replacing Python on Windows, install the new version alongside the old
+one, install pipx for the new Python, then rebuild its managed environments:
+
+```powershell
+py -3.14 -m pip install --user --upgrade pipx
+py -3.14 -m pipx reinstall-all --python 3.14
+snapgit --version
+```
+
+Replace `3.14` with the target Python version. Verify the commands and scheduled
+jobs before removing the old Python. To rebuild only SnapGit, use
+`py -3.14 -m pipx reinstall snapgit --python 3.14`. `pipx upgrade` updates the
+application but keeps its existing Python interpreter.
 
 With plain pip, you can create and activate a virtual environment first:
 
